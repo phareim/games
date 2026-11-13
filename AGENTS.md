@@ -1,7 +1,7 @@
 # games — games.phareim.no: the arcade front page and Godot web exports
 
 Monorepo for small games and interactive pieces built in **Godot 4**, exported to web and
-served as static files by nginx on Sleeper. Created 2026-09-04.
+served as static files by nginx on Sleeper.
 
 ## Layout
 
@@ -11,8 +11,10 @@ served as static files by nginx on Sleeper. Created 2026-09-04.
 - `bin/export [name ...]` — headless import + export to `dist/<name>/` and gzip-precompress
   `.wasm/.pck/.js/.html`. No args = every game. ~15 s per small game on Sleeper.
 - `bin/deploy` — export all, then rsync `dist/` + `site/` to `/var/www/games`.
-- `site/` — the front page, **Phareim Arcade** (2026-09-24): an overview of the games on
-  phareim.no in the Neon Dreams look (the games' own design system, skill `neon-dreams-design`).
+- `site/` — the front page, **Phareim Arcade**: an overview of the games on
+  phareim.no in the Neon Dreams look the games wear (its tokens are inline in `index.html`; the design system
+  is archived as phareim/neon-dreams-design). New fun work follows the `neon-coast` skill
+  (`~/github/neon-coast`).
   Plain HTML/CSS in `index.html`, no framework, no build. See "Front page" below.
 - `dist/` — build output, gitignored.
 - `bin/import-ninja-assets` — copies the exact Ninja Adventure (CC0) files `vestmarka` uses from the
@@ -25,9 +27,9 @@ served as static files by nginx on Sleeper. Created 2026-09-04.
   Another Shore (`anotherworld`). The arcade as seven cabinets: Galaga, Breakout, R-Type, Space
   Invaders, Star Fox, OutRun, Tetris. A "back room" strip: Hall of Fame (`leaderboard`) and Hangar
   (`hangar`). Hero and footer link to `https://phareim.no` as "the portal" (phareim.no opens on a
-  walkable neon town with an arcade hall, since 2026-09-24). Pitches and controls come from
+  walkable neon town with an arcade hall). Pitches and controls come from
   `~/github/phareim.no/docs/games/*.md` and each game's own title-screen hints; copy is English.
-- **Godot games are deployed but not listed** (Petter's decision, 2026-09-24): `/vestmarka/` and
+- **Godot games are deployed but not listed** (Petter's decision): `/vestmarka/` and
   `/pong/` still come from `dist/` on every deploy; the page just doesn't link them.
 - **Look**: Neon Dreams tokens inline in `index.html` (cyan = interface, pink = call to action,
   gold = reward only; violet-black ground, dark only). Fonts self-hosted in `site/fonts/`: Space
@@ -82,5 +84,5 @@ served as static files by nginx on Sleeper. Created 2026-09-04.
 2. `bin/export <name>` → check `dist/<name>/index.wasm` exists.
 3. Smoke-test logic headless: `godot --headless --path games/<name> --quit-after 120`
    (script errors print here; rendering is a dummy).
-4. The front page does not list Godot games (2026-09-24); link it there only if Petter asks. Commit, push — the webhook deploys.
-5. `bin/screenshot <name>` (Puppeteer + snap Chromium with SwiftShader; `--click x,y` to get past the title, `--url` for a local server, `--keys ArrowRight:1500,ArrowUp:800` to hold keys in sequence before the shot; waits for `domcontentloaded` because Godot's shell never reaches `networkidle0` on bigger games, 2026-09-04) writes `dist/screens/<name>.png` and prints console errors. Read the PNG. Snap Chromium can only write inside non-hidden paths under `~`. Dependabot alert #1 (extract-zip, no fix) is dismissed as not used — puppeteer-core never downloads a browser here (2026-09-04).
+4. The front page does not list Godot games; link it there only if Petter asks. Commit, push — the webhook deploys.
+5. `bin/screenshot <name>` (Puppeteer + snap Chromium with SwiftShader; `--click x,y` to get past the title, `--url` for a local server, `--keys ArrowRight:1500,ArrowUp:800` to hold keys in sequence before the shot; waits for `domcontentloaded` because Godot's shell never reaches `networkidle0` on bigger games) writes `dist/screens/<name>.png` and prints console errors. Read the PNG. Snap Chromium can only write inside non-hidden paths under `~`.

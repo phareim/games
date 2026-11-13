@@ -1,6 +1,6 @@
 # Vestmarka — top-down explore-and-discover RPG (Godot 4.7, web)
 
-Live: https://games.phareim.no/vestmarka/ · Started 2026-09-04 · Art: Ninja Adventure (pixel-boy, CC0), see
+Live: https://games.phareim.no/vestmarka/ · Art: Ninja Adventure (pixel-boy, CC0), see
 `CREDITS.md`. Aesthetic goal: SNES Zelda, modernised through light and motion, not resolution.
 
 ## Rendering
@@ -53,7 +53,7 @@ cell's bottom centre; a 2x2 tree therefore occupies its cell and the one above.
 has the same layout, so `BLOB_BITS` maps the trusted 20 cells of a block (3x3 outer set, strips,
 single, four inner corners) to peering bits and `blob_tiles(origin, terrain)` emits them; the
 diagonal/multi-corner tiles are left out because they duplicated the plain tile and filled ponds
-with holes (2026-09-04). Water collision polygons are the bbox of non-green pixels (pixel
+with holes. Water collision polygons are the bbox of non-green pixels (pixel
 sampling, `classify`). Cliff bits are hand-listed (`cliff` dict). Re-run after touching the PNGs
 or the lists.
 Assets themselves come from `bin/import-ninja-assets` (repo root), which extracts exactly
@@ -77,7 +77,7 @@ bin/screenshot vestmarka --url http://localhost:8765/vestmarka/ --keys ArrowRigh
 ```
 `--keys` holds keys in sequence (Puppeteer) so the screenshot shows the hero after walking.
 Export must include `maps/*.txt` (`include_filter` in `export_presets.cfg`) — plain text is not a
-resource and was silently dropped the first time.
+resource and is silently dropped without it.
 
 ## World systems
 
